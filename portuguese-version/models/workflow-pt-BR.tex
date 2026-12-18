@@ -1,0 +1,31 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+\usepackage[colors]{bpmnx}
+\usetikzlibrary{positioning}
+\begin{document}
+
+\begin{tikzpicture}[task/.style={bpmn task,minimum width=2.45cm,minimum height=1cm,text width=2.2cm,align=center}]
+\bpmnpool{Software Project Canvas}{0,5.4}{17}{meeting/Reunião/2.7,outside/Fora da reunião/2.7}
+\node[bpmn start event] (s) at (2.5,4) {};
+\node[bpmn exclusive gateway] (redo) at (4,4) {};
+\node[task,bpmn subprocess] (draft) at (6.2,4) {Conceber projeto};
+\node[task] (check) at (9.1,4) {Verificar proposta};
+\node[bpmn exclusive gateway] (g1) at (12,4) {};
+\node[task] (validate) at (9.1,1.35) {Validar proposta};
+\node[bpmn exclusive gateway] (g2) at (12,1.35) {};
+\node[task] (share) at (14.8,1.35) {Compartilhar projeto};
+\node[bpmn end event] (e) at (16.53,1.35) {};
+\draw[bpmn sequence flow] (s)--(redo);
+\draw[bpmn sequence flow] (redo)--(draft);
+\draw[bpmn sequence flow] (draft)--(check);
+\draw[bpmn sequence flow] (check)--(g1);
+\draw[bpmn sequence flow] (g1.north)--(12,4.95)--node[bpmn label,above] {Revisar} (4,4.95)--(redo.north);
+\draw[bpmn sequence flow] (g1.south)--(12,2.95)--node[bpmn label,above] {Verificada} (9.1,2.95)--(validate.north);
+\draw[bpmn sequence flow] (validate)--(g2);
+\draw[bpmn sequence flow] (g2)--node[bpmn label,above,yshift=5pt] {Validada}(share);
+\draw[bpmn sequence flow] (share)--(e);
+\draw[bpmn sequence flow] (g2.south)--(12,.45)--node[bpmn label,below] {Revisar} (4,.45)--(redo.south);
+\end{tikzpicture}
+
+\end{document}

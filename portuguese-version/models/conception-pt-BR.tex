@@ -1,0 +1,30 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+\usepackage[colors]{bpmnx}
+\usetikzlibrary{positioning}
+\begin{document}
+
+\begin{tikzpicture}[task/.style={bpmn task,minimum width=2.8cm,minimum height=1.1cm,text width=2.55cm,align=center}]
+\node[anchor=west,font=\sffamily\bfseries] at (0,4.2) {Conceber o projeto};
+\node[bpmn start event] (s) at (.35,2.95) {};
+\node[task] (choose) at (2.5,2.95) {Escolher uma das seis ordens};
+\node[task] (answer) at (6,2.95) {Preencher os três grupos na ordem escolhida};
+\node[task] (inputs) at (9.5,2.95) {Levantar subsídios e premissas};
+\node[task] (deliveries) at (13,2.95) {Propor entregas};
+\node[task] (risks) at (13,1.25) {Identificar riscos};
+\node[task] (effort) at (9.5,1.25) {Estimar esforço};
+\node[bpmn end event] (e) at (7.25,1.25) {};
+\draw[bpmn sequence flow] (s)--(choose);
+\draw[bpmn sequence flow] (choose)--(answer);
+\draw[bpmn sequence flow] (answer)--(inputs);
+\draw[bpmn sequence flow] (inputs)--(deliveries);
+\draw[bpmn sequence flow] (deliveries)--(risks);
+\draw[bpmn sequence flow] (risks)--(effort);
+\draw[bpmn sequence flow] (effort)--(e);
+\node[anchor=west,align=left,font=\sffamily\footnotesize] (orders) at (.35,.05) {\textbf{Ordens dos grupos iniciais}\\[2pt]Por quê–O quê–Quem · Quem–Por quê–O quê · Por quê–Quem–O quê\\Quem–O quê–Por quê · O quê–Por quê–Quem · O quê–Quem–Por quê};
+\draw[bpmn association] (choose.south)--(2.5,1.45)--(.35,1.45)--(orders.north west);
+\node[anchor=east,font=\sffamily\footnotesize,align=right] at (14.4,-.65) {Retome um grupo se surgir informação nova.};
+\end{tikzpicture}
+
+\end{document}

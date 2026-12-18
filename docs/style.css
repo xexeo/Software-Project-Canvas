@@ -18,3 +18,13 @@
 .language-note { font-size: .86rem; }
 @media (max-width: 660px) { .header .languages { margin-left: 0; } }
 .hero-art img { height: auto; }
+
+.author-link { text-decoration: underline; text-underline-offset: .2em; }
+
+.faq { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.faq h2 { margin-bottom: 1rem; }
+.faq details { border-block-end: 1px solid var(--line); }
+.faq details:first-of-type { border-block-start: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding-block: .85rem; font-weight: 750; }
+.faq details p { max-width: 77ch; margin: 0 0 1rem; }
+.header > nav { flex-wrap: wrap; }

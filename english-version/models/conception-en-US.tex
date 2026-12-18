@@ -1,0 +1,30 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+\usepackage[colors]{bpmnx}
+\usetikzlibrary{positioning}
+\begin{document}
+
+\begin{tikzpicture}[task/.style={bpmn task,minimum width=2.8cm,minimum height=1.1cm,text width=2.55cm,align=center}]
+\node[anchor=west,font=\sffamily\bfseries] at (0,4.2) {Draft the project};
+\node[bpmn start event] (s) at (.35,2.95) {};
+\node[task] (choose) at (2.5,2.95) {Choose one of the six orders};
+\node[task] (answer) at (6,2.95) {Complete the three groups in the chosen order};
+\node[task] (inputs) at (9.5,2.95) {Identify inputs and assumptions};
+\node[task] (deliveries) at (13,2.95) {Propose deliverables};
+\node[task] (risks) at (13,1.25) {Identify risks};
+\node[task] (effort) at (9.5,1.25) {Estimate effort};
+\node[bpmn end event] (e) at (7.25,1.25) {};
+\draw[bpmn sequence flow] (s)--(choose);
+\draw[bpmn sequence flow] (choose)--(answer);
+\draw[bpmn sequence flow] (answer)--(inputs);
+\draw[bpmn sequence flow] (inputs)--(deliveries);
+\draw[bpmn sequence flow] (deliveries)--(risks);
+\draw[bpmn sequence flow] (risks)--(effort);
+\draw[bpmn sequence flow] (effort)--(e);
+\node[anchor=west,align=left,font=\sffamily\footnotesize] (orders) at (.35,.05) {\textbf{Starting group orders}\\[2pt]Why–What–Who · Who–Why–What · Why–Who–What\\Who–What–Why · What–Why–Who · What–Who–Why};
+\draw[bpmn association] (choose.south)--(2.5,1.45)--(.35,1.45)--(orders.north west);
+\node[anchor=east,font=\sffamily\footnotesize,align=right] at (14.4,-.65) {Revisit a group when new information comes to light.};
+\end{tikzpicture}
+
+\end{document}
