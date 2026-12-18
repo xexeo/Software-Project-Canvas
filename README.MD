@@ -1,5 +1,9 @@
 # Software Project Canvas
 
+![Logotipo Software Project Canvas](imagens/spc-logo.png)
+
+**[Página do projeto](https://xexeo.github.io/Software-Project-Canvas/)** · [Manual (PDF)](softwareprojectcanvas.pdf) · [Modelos para download](dist/)
+
 O  _**Software Project Canvas**_ é uma ferramenta ágil que facilita a colaboração das partes interessadas na  discussão e definição inicial de um projeto de software.
 
 Para a sua  criação foram observadas 7 dificuldades  ao ensinar ou utilizar o _Project Model Canvas_ no contexto de projetos de software.
