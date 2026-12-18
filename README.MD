@@ -12,7 +12,15 @@ As modificações feitas visam facilitar a explicação e o uso de um canvas no 
 
 Maiores explicações podem ser obtidas no [relatório que o explica](softwareprojectcanvas.pdf).
 
-Os canvas original e duas variações possíveis, em formato A4, [podem ser encontrados aqui](dist/Software%20Project%20Canvas%20v1.0.pdf).
+## Três modos de uso
+
+O SPC oferece três ordens de preenchimento, de acordo com o contexto do projeto:
+
+- **Por quê? → O quê? → Quem?** — quando os problemas ou oportunidades já são conhecidos.
+- **Quem? → Por quê? → O quê?** — quando o ponto de partida são as necessidades das partes interessadas.
+- **Por quê? → Quem? → O quê?** — quando é necessário identificar quem está envolvido nos problemas antes de definir os requisitos.
+
+Os três modelos utilizam os mesmos quadros. [Baixe os três canvas em PDF, formato A4](dist/Software%20Project%20Canvas%20v1.0.pdf), ou [veja os três modos na página do projeto](https://xexeo.github.io/Software-Project-Canvas/#modos).
 
 
 ![Software Project Canvas](imagens/alternativa1.png "Software Project Canvas")
