@@ -1,5 +1,7 @@
 # Software Project Canvas
 
+[Português (pt-BR)](./README.MD) · [English (en-US)](README.en-US.md)
+
 ![Logotipo Software Project Canvas](imagens/spc-logo.png)
 
 **[Página do projeto](https://xexeo.github.io/Software-Project-Canvas/)** · [Manual (PDF)](softwareprojectcanvas.pdf) · [Modelos para download](dist/)

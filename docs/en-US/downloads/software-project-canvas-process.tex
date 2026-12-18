@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage[american]{babel}
+\usepackage{fontspec,tikz,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\setmainfont{Latin Modern Roman}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\begin{document}
+\begin{center}
+{\Huge\bfseries Software Project Canvas}\\[5pt]
+{\Large Project conception and review}
+\end{center}
+
+\section*{Project workflow}
+\begin{center}
+\begin{tikzpicture}[stagebox/.style={draw=teal,fill=teal!8,rounded corners,minimum height=12mm,text width=29mm,align=center},arrow/.style={-{Latex},thick},node distance=8mm]
+\node[stagebox] (conceive) {Draft the\\project};
+\node[stagebox,right=of conceive] (verify) {Verify the\\proposal};
+\node[stagebox,right=of verify] (validate) {Validate with\\stakeholders};
+\node[stagebox,right=of validate] (share) {Share the\\project};
+\draw[arrow] (conceive)--(verify);
+\draw[arrow] (verify)--(validate);
+\draw[arrow] (validate)--(share);
+\draw[arrow] (validate.south) -- ++(0,-.60) -| (conceive.south);
+\node[below=5mm of verify] {\footnotesize Revise when feedback changes the proposal};
+\end{tikzpicture}
+\end{center}
+
+\section*{Draft the project}
+Invite the stakeholders who can explain the problem, define the expected outcome, and identify the constraints that affect the project. Pick a starting order to match what the group already knows.
+\begin{itemize}
+\item \textbf{Why, What, Who.} Start from problems or opportunities, propose the work, and then identify the stakeholders.
+\item \textbf{Who, Why, What.} Start from known stakeholders and investigate their needs before defining requirements.
+\item \textbf{Why, Who, What.} Start from known problems, identify the people involved, and then specify the software.
+\end{itemize}
+After those starting questions, address inputs and assumptions, deliverables and timing, and risks and effort. Record ideas in the relevant areas and revisit earlier areas as the work takes shape.
+
+\section*{Verify the proposal}
+Check each area for internal consistency and compare it with the other areas. Confirm that planned outcomes address the stated problems, requirements support the objectives, and the proposed team and effort fit the delivery plan. Record open questions.
+
+\section*{Validate with stakeholders}
+Present the verified proposal to the relevant stakeholders. Ask which assumptions they accept, what they would change, and whether the proposed project meets the underlying need. Incorporate material feedback and verify the revised proposal again.
+
+\section*{Share the project}
+Share the validated canvas and its open decisions. Use it as a reference when preparing more detailed plans, requirements, and delivery schedules.
+
+\small
+English process guide based on Geraldo Xexéo’s Software Project Canvas.
+\href{https://github.com/xexeo/Software-Project-Canvas/tree/main/Modelos}{Original BPMN models (pt-BR)}.
+\href{https://creativecommons.org/licenses/by-sa/4.0/deed.en}{CC BY-SA 4.0}.
+\end{document}
